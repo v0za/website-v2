@@ -1384,6 +1384,58 @@
       letter-spacing:-.055em;
     }
 
+    /* A tactile, two-stroke title reveal. Text stays real/selectable; the
+       animated polygon only gives the advancing edge a dry-brush wobble. */
+    .why-title .paint-line{
+      --paint-delay:0s;
+      --paint-duration:1.05s;
+      position:relative;
+      display:table;
+      margin-inline:auto;
+      color:var(--ecru);
+      white-space:nowrap;
+    }
+
+    .why-title .paint-line--accent{
+      --paint-delay:.88s;
+      --paint-duration:.72s;
+      color:var(--gold);
+    }
+
+    .why-title .paint-text{display:block;color:inherit}
+
+    .paint-brush{
+      position:absolute;
+      z-index:2;
+      top:54%;
+      left:0;
+      width:clamp(42px,5.6vw,82px);
+      color:inherit;
+      opacity:0;
+      pointer-events:none;
+      filter:drop-shadow(3px 4px 0 rgba(38,11,7,.4));
+      transform:translate(-48%,-69%) rotate(13deg);
+      transform-origin:50% 85%;
+    }
+
+    .paint-brush svg{display:block;width:100%;height:auto;overflow:visible}
+    .paint-brush__handle{fill:var(--gold);stroke:var(--mocha-deep);stroke-width:2.5}
+    .paint-brush__ferrule{fill:var(--ecru);stroke:var(--mocha-deep);stroke-width:2.5}
+    .paint-brush__bristles{fill:currentColor;stroke:var(--mocha-deep);stroke-width:2.5;stroke-linejoin:round}
+    .paint-brush__shine{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linecap:round}
+
+    .why-title.paint-ready .paint-text{
+      clip-path:polygon(0 0,0 0,0 16%,0 34%,0 52%,0 71%,0 88%,0 100%,0 100%);
+    }
+
+    .why-title.paint-ready.is-painting .paint-text{
+      animation:brush-reveal var(--paint-duration) cubic-bezier(.2,.72,.22,1) var(--paint-delay) both;
+    }
+
+    .why-title.paint-ready.is-painting .paint-brush{
+      animation:brush-travel var(--paint-duration) cubic-bezier(.2,.72,.22,1) var(--paint-delay) both;
+    }
+
     .why-section .why-statement{
       font-family:var(--display);
       font-weight:800;
@@ -1475,6 +1527,24 @@
       84%{background-position:100% 0,0 0}
     }
 
+    @keyframes brush-reveal{
+      0%{clip-path:polygon(0 0,0 0,0 16%,0 34%,0 52%,0 71%,0 88%,0 100%,0 100%)}
+      28%{clip-path:polygon(0 0,30% 0,27% 16%,31% 34%,28% 52%,32% 71%,27% 88%,30% 100%,0 100%)}
+      58%{clip-path:polygon(0 0,60% 0,57% 16%,62% 34%,58% 52%,61% 71%,56% 88%,60% 100%,0 100%)}
+      82%{clip-path:polygon(0 0,84% 0,81% 16%,86% 34%,82% 52%,85% 71%,80% 88%,84% 100%,0 100%)}
+      100%{clip-path:polygon(0 0,104% 0,101% 16%,105% 34%,102% 52%,105% 71%,101% 88%,104% 100%,0 100%)}
+    }
+
+    @keyframes brush-travel{
+      0%{left:0;opacity:0;transform:translate(-48%,-69%) rotate(10deg)}
+      4%{opacity:1}
+      28%{left:29%;transform:translate(-48%,-65%) rotate(14deg)}
+      58%{left:59%;transform:translate(-48%,-72%) rotate(9deg)}
+      82%{left:83%;transform:translate(-48%,-66%) rotate(15deg)}
+      94%{opacity:1}
+      100%{left:101%;opacity:0;transform:translate(-48%,-70%) rotate(11deg)}
+    }
+
     @media (max-width:850px){
       .hero{background-position:center,64% center}
       .hero-content{padding-top:112px;padding-bottom:96px}
@@ -1494,6 +1564,8 @@
     @media (prefers-reduced-motion:reduce){
       .brand-sticker{animation:none}
       .nav-links a::after{transition:none}
+      .why-title.paint-ready .paint-text{clip-path:none}
+      .paint-brush{display:none}
     }
 
   </style>
@@ -1539,7 +1611,30 @@
         <div class="why-phase why-phase-one">
           <div class="wrap">
             <div class="why-kicker">Our reason for being</div>
-            <h2 class="why-title">Why Wet Paint<br /><span>exists.</span></h2>
+            <h2 class="why-title" aria-label="Why Wet Paint exists.">
+              <span class="paint-line">
+                <span class="paint-text">Why Wet Paint</span>
+                <span class="paint-brush" aria-hidden="true">
+                  <svg viewBox="0 0 72 126" role="presentation">
+                    <path class="paint-brush__handle" d="M28 4c0-2 2-4 4-4h9c3 0 5 2 5 5l-3 59H29L28 4Z" />
+                    <path class="paint-brush__shine" d="M36 7l-1 45" />
+                    <path class="paint-brush__ferrule" d="M20 55h32l3 29H17l3-29Z" />
+                    <path class="paint-brush__bristles" d="M17 81h38l-2 30-7-4-5 13-7-10-8 7-3-12-9 5 3-29Z" />
+                  </svg>
+                </span>
+              </span>
+              <span class="paint-line paint-line--accent">
+                <span class="paint-text">exists.</span>
+                <span class="paint-brush" aria-hidden="true">
+                  <svg viewBox="0 0 72 126" role="presentation">
+                    <path class="paint-brush__handle" d="M28 4c0-2 2-4 4-4h9c3 0 5 2 5 5l-3 59H29L28 4Z" />
+                    <path class="paint-brush__shine" d="M36 7l-1 45" />
+                    <path class="paint-brush__ferrule" d="M20 55h32l3 29H17l3-29Z" />
+                    <path class="paint-brush__bristles" d="M17 81h38l-2 30-7-4-5 13-7-10-8 7-3-12-9 5 3-29Z" />
+                  </svg>
+                </span>
+              </span>
+            </h2>
             <div class="scroll-cue" aria-hidden="true">Keep scrolling</div>
           </div>
         </div>
@@ -1672,6 +1767,17 @@
     (() => {
       const section = document.querySelector('.why-section');
       if (!section || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const paintedTitle = section.querySelector('.why-title');
+      if (paintedTitle) {
+        paintedTitle.classList.add('paint-ready');
+        const titleObserver = new IntersectionObserver(([entry], observer) => {
+          if (!entry.isIntersecting) return;
+          paintedTitle.classList.add('is-painting');
+          observer.disconnect();
+        }, { threshold:.2, rootMargin:'0px 0px -10% 0px' });
+        titleObserver.observe(paintedTitle);
+      }
 
       const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
       const ramp = (value, start, end) => clamp((value - start) / (end - start));
