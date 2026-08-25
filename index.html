@@ -451,8 +451,8 @@
       --phase-three:0;
       --story-line:0;
       --scroll-progress:0;
-      height:360vh;
-      min-height:2400px;
+      height:390vh;
+      min-height:2600px;
       padding:0;
       overflow:visible;
       background:var(--ink);
@@ -1122,7 +1122,7 @@
     }
 
     @media (max-width:850px){
-      .why-section{height:390vh}
+      .why-section{height:420vh}
       .why-phase-three{padding-top:40px}
       .why-copy-grid{grid-template-columns:1fr;gap:28px;max-width:690px}
       .why-section .why-statement{font-size:clamp(2.5rem,7vw,4.5rem);max-width:680px}
@@ -1425,6 +1425,38 @@
     .paint-brush__bristles{fill:currentColor;stroke:var(--mocha-deep);stroke-width:2.5;stroke-linejoin:round}
     .paint-brush__shine{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linecap:round}
 
+    .paint-drops{
+      position:absolute;
+      z-index:3;
+      left:100%;
+      top:78%;
+      width:1px;
+      height:1px;
+      color:var(--gold);
+      pointer-events:none;
+    }
+
+    .paint-drop{
+      --drop-x:0px;
+      --drop-y:0px;
+      --drop-scale:.5;
+      --drop-opacity:0;
+      position:absolute;
+      left:0;
+      top:0;
+      width:clamp(7px,.7vw,11px);
+      height:clamp(10px,1vw,16px);
+      opacity:var(--drop-opacity);
+      background:currentColor;
+      border-radius:52% 48% 62% 38% / 38% 42% 58% 62%;
+      filter:drop-shadow(2px 3px 0 rgba(38,11,7,.32));
+      transform:translate3d(var(--drop-x),var(--drop-y),0) scale(var(--drop-scale)) rotate(var(--drop-rotate,0deg));
+      transform-origin:center top;
+    }
+
+    .paint-drop:nth-child(2){width:clamp(5px,.52vw,8px);height:clamp(8px,.78vw,12px)}
+    .paint-drop:nth-child(3){width:clamp(4px,.42vw,7px);height:clamp(6px,.62vw,10px)}
+
     .why-title.paint-ready .paint-text{
       clip-path:polygon(
         0 0,
@@ -1551,7 +1583,7 @@
       .nav-links a::after{transition:none}
       .why-title.paint-ready .paint-text{clip-path:none}
       .why-title .paint-text{opacity:1}
-      .paint-brush{display:none}
+      .paint-brush,.paint-drops{display:none}
     }
 
   </style>
@@ -1618,6 +1650,11 @@
                     <path class="paint-brush__ferrule" d="M20 55h32l3 29H17l3-29Z" />
                     <path class="paint-brush__bristles" d="M17 81h38l-2 30-7-4-5 13-7-10-8 7-3-12-9 5 3-29Z" />
                   </svg>
+                </span>
+                <span class="paint-drops" aria-hidden="true">
+                  <i class="paint-drop"></i>
+                  <i class="paint-drop"></i>
+                  <i class="paint-drop"></i>
                 </span>
               </span>
             </h2>
@@ -1756,6 +1793,7 @@
 
       const paintedTitle = section.querySelector('.why-title');
       const paintLines = paintedTitle ? [...paintedTitle.querySelectorAll('.paint-line')] : [];
+      const paintDrops = paintedTitle ? [...paintedTitle.querySelectorAll('.paint-drop')] : [];
       if (paintedTitle) paintedTitle.classList.add('paint-ready');
 
       const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
@@ -1773,19 +1811,39 @@
         line.style.setProperty('--paint-brush-bob', `${(Math.sin(progress * Math.PI * 4) * 4).toFixed(2)}px`);
         line.style.setProperty('--paint-brush-tilt', `${(11 + Math.sin(progress * Math.PI * 5) * 3).toFixed(2)}deg`);
       };
+      const dropPaint = (drop, progress, index) => {
+        if (!drop) return;
+        const delay = index * .16;
+        const fall = ramp(progress, delay, 1);
+        const spread = [-12, 9, 23][index];
+        const distance = [112, 86, 64][index];
+        const opacity = ramp(fall, 0, .08) * (1 - ramp(fall, .7, 1));
+        drop.style.setProperty('--drop-x', `${(spread * fall + Math.sin(fall * Math.PI) * (index - 1) * 8).toFixed(2)}px`);
+        drop.style.setProperty('--drop-y', `${(fall * fall * distance).toFixed(2)}px`);
+        drop.style.setProperty('--drop-scale', `${(.45 + Math.sin(fall * Math.PI) * .6).toFixed(3)}`);
+        drop.style.setProperty('--drop-opacity', opacity.toFixed(3));
+        drop.style.setProperty('--drop-rotate', `${(fall * (index % 2 ? 95 : -70)).toFixed(2)}deg`);
+      };
       let queued = false;
 
       const render = () => {
         const rect = section.getBoundingClientRect();
         const distance = Math.max(1, section.offsetHeight - innerHeight);
         const progress = clamp(-rect.top / distance);
-        const phaseOne = 1 - ramp(progress, .17, .29);
-        const phaseTwo = ramp(progress, .19, .31) * (1 - ramp(progress, .52, .65));
-        const phaseThree = ramp(progress, .6, .73);
+        const phaseOne = 1 - ramp(progress, .255, .35);
+        const phaseTwo = ramp(progress, .275, .38) * (1 - ramp(progress, .54, .66));
+        const phaseThree = ramp(progress, .61, .74);
         const line = ramp(progress, .08, .4);
 
         paintStroke(paintLines[0], ramp(progress, 0, .085));
         paintStroke(paintLines[1], ramp(progress, .075, .155));
+        const dripProgress = ramp(progress, .155, .255);
+        paintDrops.forEach((drop, index) => dropPaint(drop, dripProgress, index));
+        if (paintLines[1] && progress >= .145 && progress < .24) {
+          paintLines[1].style.setProperty('--paint-brush-opacity', (1 - ramp(progress, .205, .24)).toFixed(3));
+          paintLines[1].style.setProperty('--paint-brush-bob', `${(Math.sin(dripProgress * Math.PI) * 3).toFixed(2)}px`);
+          paintLines[1].style.setProperty('--paint-brush-tilt', `${(11 + dripProgress * 5).toFixed(2)}deg`);
+        }
 
         section.style.setProperty('--scroll-progress', progress.toFixed(4));
         section.style.setProperty('--phase-one', phaseOne.toFixed(4));
