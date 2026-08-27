@@ -18,7 +18,7 @@ The palette is deliberately close in spirit to Odeko’s warm, single-note rebra
 
 The display typography uses **Barlow Condensed** as an accessible, open alternative to Odeko’s custom condensed Swiss-style wordmark. **DM Sans** handles body copy. System fallbacks are included.
 
-The navigation logo is an original Wet Paint mark: a slightly irregular mocha sticker with an ecru outline, a small paint drip and a slow wet-sheen animation. It borrows the friendly, tactile confidence of The Pudding’s sticker-like identity without copying its wordmark.
+The navigation uses the supplied Wet Paint brush mark. Its reusable source is `assets/wet-paint-brush-logo.svg`.
 
 ## Hero decision
 

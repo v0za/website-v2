@@ -4,7 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Wet Paint — documenting ambitious companies while the story is still being told." />
-  <title>Wet Paint — Stories still in the making</title>
+  <link rel="icon" href="assets/wet-paint-favicon.svg" type="image/svg+xml" />
+  <title>Wet Paint: Documenting incredible companies</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1069,10 +1070,6 @@
       .mission-signal h3{font-size:1.8rem}
     }
 
-    @media (max-width: 620px){
-      .nav-links a:nth-child(3){display:none}
-    }
-
     @media (max-width: 520px){
       .wrap{width:min(calc(100% - 24px), var(--max))}
       .nav{top:12px;width:calc(100% - 24px)}
@@ -1139,7 +1136,7 @@
       .principles-intro strong{font-size:clamp(2rem,6vw,3.5rem)}
     }
 
-    @media (max-width:520px){
+    @media (max-width:620px){
       .why-sticky{min-height:600px}
       .why-title{font-size:clamp(2.25rem,11.7vw,3.2rem)}
       .scroll-cue{left:0;right:auto}
@@ -1226,48 +1223,23 @@
     .brand{
       display:inline-flex;
       align-items:center;
+      justify-content:center;
+      width:50px;
+      height:50px;
+      overflow:hidden;
       font-size:1rem;
       line-height:1;
       letter-spacing:0;
       text-transform:none;
     }
 
-    .brand-sticker{
-      position:relative;
-      isolation:isolate;
-      display:inline-flex;
-      align-items:center;
-      padding:7px 13px 8px;
-      overflow:visible;
-      color:var(--ecru);
-      background:
-        linear-gradient(115deg,transparent 0 36%,rgba(255,255,255,.18) 47%,transparent 58%) 0 0 / 220% 100%,
-        var(--mocha);
-      border:3px solid var(--ecru);
-      border-radius:49% 51% 46% 54% / 56% 45% 55% 44%;
-      box-shadow:0 0 0 2px var(--mocha),4px 5px 0 rgba(67,25,15,.24);
-      transform:rotate(-1.5deg);
-      animation:paint-sheen 8s ease-in-out infinite;
-    }
-
-    .brand-sticker::after{
-      content:"";
-      position:absolute;
-      right:16%;
-      bottom:-10px;
-      width:10px;
-      height:14px;
-      z-index:-1;
-      background:var(--mocha);
-      border-radius:0 0 999px 999px;
-    }
-
-    .brand-sticker__text{
-      font-family:"Arial Rounded MT Bold","Trebuchet MS",var(--body);
-      font-size:1rem;
-      font-weight:900;
-      letter-spacing:-.065em;
-      white-space:nowrap;
+    .brand-logo{
+      display:block;
+      flex:none;
+      width:70px;
+      height:70px;
+      max-width:none;
+      object-fit:contain;
     }
 
     .nav-links a{position:relative;padding:7px 0 5px}
@@ -1556,29 +1528,84 @@
       border-top:2px solid var(--mocha);
     }
 
-    @keyframes paint-sheen{
-      0%,72%,100%{background-position:0 0,0 0}
-      84%{background-position:100% 0,0 0}
-    }
-
     @media (max-width:850px){
       .hero{background-position:center,64% center}
       .hero-content{padding-top:112px;padding-bottom:96px}
     }
 
-    @media (max-width:520px){
-      .nav-inner{min-height:58px;padding-inline:14px}
-      .brand-sticker{padding:6px 10px 7px}
-      .brand-sticker__text{font-size:.9rem}
-      .nav-links{gap:13px}
-      .hero{min-height:780px;background-position:center,67% center}
+    @media (max-width:620px){
+      .nav-inner{min-height:58px;padding-inline:14px;justify-content:center}
+      .brand{width:46px;height:46px}
+      .brand-logo{width:66px;height:66px}
+      .nav-links{display:none}
+      .hero{min-height:100svh;background-position:center,43.5% center}
       .hero h1{font-size:clamp(4.15rem,21vw,6.7rem);line-height:.78}
       .hero-tag{max-width:calc(100vw - 34px);padding:9px 11px 10px;box-shadow:5px 5px 0 var(--gold)}
       .hero-copy{font-size:.96rem}
+
+      /* The desktop story is scroll-choreographed. On a phone, let each
+         chapter take up its natural height so none of the content is clipped
+         or forced into a sideways carousel. */
+      .why-section{height:auto;min-height:0}
+      .why-sticky{position:relative;height:auto;min-height:0;overflow:visible;padding:0}
+      .why-progress,.story-line,.scroll-cue{display:none}
+      .why-phase{
+        position:relative;
+        inset:auto;
+        opacity:1 !important;
+        transform:none !important;
+        pointer-events:auto;
+      }
+      .why-phase-one{display:block;height:180svh;min-height:0;padding:0}
+      .why-phase-one .wrap{
+        position:sticky;
+        top:0;
+        height:100svh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+      }
+      .why-phase-two{align-items:flex-start;padding:112px 0 96px}
+      .why-phase-one,.why-phase-two{display:none}
+      .story-band{display:none}
+      .why-copy-grid{grid-template-columns:1fr;gap:30px}
+      .why-section .why-statement{max-width:none;font-size:clamp(2.35rem,11vw,3.15rem)}
+      .why-section .why-explainer{max-width:none;padding-left:0;font-size:1rem;line-height:1.58}
+      .why-phase-three{padding:48px 0 96px}
+      .why-section .principles-intro{width:auto;margin:0 0 22px}
+      .why-section .principles{
+        width:auto;
+        grid-template-columns:1fr;
+        gap:18px;
+        overflow:visible;
+        padding:0;
+        scroll-snap-type:none;
+      }
+      .why-section .principle{
+        min-height:350px;
+        transform:none !important;
+        scroll-snap-align:none;
+      }
+      /* Keep the four story qualities in a clear vertical reading order,
+         with enough top space for the fixed navigation. */
+      .story-band{padding:112px 0 96px}
+      .mission-map{
+        margin-top:34px;
+        padding:0;
+        grid-template-columns:1fr;
+        gap:12px;
+        overflow:visible;
+        background:none;
+      }
+      .mission-orbits,.mission-core{display:none}
+      .mission-signal,
+      .mission-signal:nth-of-type(1),
+      .mission-signal:nth-of-type(2),
+      .mission-signal:nth-of-type(3),
+      .mission-signal:nth-of-type(4){min-height:100px;padding:16px}
     }
 
     @media (prefers-reduced-motion:reduce){
-      .brand-sticker{animation:none}
       .nav-links a::after{transition:none}
       .why-title.paint-ready .paint-text{clip-path:none}
       .why-title .paint-text{opacity:1}
@@ -1591,11 +1618,11 @@
   <header class="nav">
     <div class="wrap nav-inner">
       <a href="#top" class="brand" aria-label="Wet Paint home">
-        <span class="brand-sticker"><span class="brand-sticker__text">Wet Paint</span></span>
+        <img class="brand-logo" src="assets/wet-paint-brush-logo.svg" alt="" />
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#stories">Stories</a>
         <a href="#about">About</a>
+        <a href="#stories">Stories</a>
         <a href="#manifesto">Manifesto</a>
       </nav>
     </div>
