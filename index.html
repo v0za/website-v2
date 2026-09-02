@@ -1326,6 +1326,121 @@
     }
 
     .hero-copy{font-size:1.04rem;color:rgba(255,251,229,.94)}
+    .hero-side{min-width:0}
+
+    .newsletter-form{
+      position:relative;
+      min-height:80px;
+      margin:0 0 24px;
+    }
+
+    .newsletter-fields{
+      transition:opacity .22s ease,transform .22s ease;
+    }
+
+    .newsletter-label{
+      display:block;
+      margin:0 0 8px;
+      font-size:.7rem;
+      font-weight:850;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      color:var(--ecru);
+    }
+
+    .newsletter-row{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      min-height:48px;
+    }
+
+    .newsletter-input{
+      min-width:0;
+      width:100%;
+      padding:0 14px;
+      border:2px solid var(--gold);
+      border-right:0;
+      border-radius:0;
+      outline:0;
+      color:var(--ecru);
+      background:rgba(38,11,7,.72);
+      font:600 .9rem/1 "DM Sans",sans-serif;
+      transition:background-color .18s ease,box-shadow .18s ease;
+    }
+
+    .newsletter-input::placeholder{color:rgba(255,251,229,.65)}
+    .newsletter-input:focus{
+      background:rgba(38,11,7,.92);
+      box-shadow:inset 0 0 0 2px rgba(255,251,229,.22);
+    }
+
+    .newsletter-button{
+      min-width:112px;
+      padding:0 16px;
+      border:2px solid var(--gold);
+      border-radius:0;
+      color:var(--mocha);
+      background:var(--gold);
+      cursor:pointer;
+      font:900 .72rem/1 "DM Sans",sans-serif;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      transition:transform .18s ease,background-color .18s ease;
+    }
+
+    .newsletter-button:hover{transform:translate(-2px,-2px);background:var(--ecru)}
+    .newsletter-button:focus-visible{outline:3px solid var(--ecru);outline-offset:3px}
+    .newsletter-button:disabled{cursor:wait;opacity:.72;transform:none}
+
+    .newsletter-error{
+      min-height:1.1em;
+      margin:6px 0 0;
+      color:var(--ecru);
+      font-size:.7rem;
+      font-weight:700;
+    }
+
+    .newsletter-success{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      gap:11px;
+      padding:0 15px;
+      border:2px solid var(--gold);
+      color:var(--mocha);
+      background:var(--gold);
+      opacity:0;
+      visibility:hidden;
+      transform:scale(.96) rotate(-.5deg);
+      font-size:.88rem;
+      font-weight:900;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+    }
+
+    .newsletter-success-mark{
+      display:grid;
+      place-items:center;
+      width:28px;
+      height:28px;
+      flex:0 0 28px;
+      border:2px solid currentColor;
+      border-radius:50%;
+    }
+
+    .newsletter-form.is-success .newsletter-fields{opacity:0;transform:translateY(5px)}
+    .newsletter-form.is-success .newsletter-success{
+      visibility:visible;
+      animation:signup-reveal .55s cubic-bezier(.2,.9,.25,1.25) forwards;
+    }
+
+    @keyframes signup-reveal{
+      0%{opacity:0;transform:translateY(8px) scale(.94) rotate(-1.5deg)}
+      65%{opacity:1;transform:translateY(-2px) scale(1.015) rotate(.35deg)}
+      100%{opacity:1;transform:translateY(0) scale(1) rotate(-.35deg)}
+    }
+
     .hero-note{border-top:2px solid var(--gold);color:var(--ecru)}
 
     .why-section{
@@ -1381,7 +1496,7 @@
       z-index:2;
       top:54%;
       left:var(--paint-edge);
-      width:clamp(42px,5.6vw,82px);
+      width:clamp(92px,12vw,170px);
       color:inherit;
       opacity:var(--paint-brush-opacity);
       pointer-events:none;
@@ -1390,11 +1505,11 @@
       transform-origin:50% 85%;
     }
 
-    .paint-brush svg{display:block;width:100%;height:auto;overflow:visible}
-    .paint-brush__handle{fill:var(--gold);stroke:var(--mocha-deep);stroke-width:2.5}
-    .paint-brush__ferrule{fill:var(--ecru);stroke:var(--mocha-deep);stroke-width:2.5}
-    .paint-brush__bristles{fill:currentColor;stroke:var(--mocha-deep);stroke-width:2.5;stroke-linejoin:round}
-    .paint-brush__shine{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linecap:round}
+    .paint-brush img{
+      display:block;
+      width:100%;
+      height:auto;
+    }
 
     .paint-drops{
       position:absolute;
@@ -1542,6 +1657,10 @@
       .hero h1{font-size:clamp(4.15rem,21vw,6.7rem);line-height:.78}
       .hero-tag{max-width:calc(100vw - 34px);padding:9px 11px 10px;box-shadow:5px 5px 0 var(--gold)}
       .hero-copy{font-size:.96rem}
+      .newsletter-form{min-height:130px}
+      .newsletter-row{grid-template-columns:1fr;gap:7px}
+      .newsletter-input{min-height:46px;border-right:2px solid var(--gold)}
+      .newsletter-button{min-height:44px}
 
       /* The desktop story is scroll-choreographed. On a phone, let each
          chapter take up its natural height so none of the content is clipped
@@ -1610,6 +1729,8 @@
       .why-title.paint-ready .paint-text{clip-path:none}
       .why-title .paint-text{opacity:1}
       .paint-brush,.paint-drops{display:none}
+      .newsletter-fields,.newsletter-button{transition:none}
+      .newsletter-form.is-success .newsletter-success{animation:none;opacity:1;transform:none}
     }
 
   </style>
@@ -1638,9 +1759,29 @@
           <div class="hero-copy">
             Wet Paint documents the how and why behind ambitious companies before the story hardens into hindsight—so people can see the vision, understand the stakes, and care about what comes next.
           </div>
-          <div class="hero-note">
-            Founders. Companies. Technology.<br />
-            Missions in motion. Stories still being shaped.
+          <div class="hero-side">
+            <form class="newsletter-form" action="https://formsubmit.co/ajax/vinaypanicker997@gmail.com" method="post" novalidate>
+              <div class="newsletter-fields">
+                <label class="newsletter-label" for="newsletter-email">Get the next story</label>
+                <div class="newsletter-row">
+                  <input class="newsletter-input" id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="Your email address" aria-describedby="newsletter-error" required />
+                  <button class="newsletter-button" type="submit">Sign up ↗</button>
+                </div>
+                <p class="newsletter-error" id="newsletter-error" aria-live="polite"></p>
+              </div>
+              <div class="newsletter-success" role="status" aria-live="polite" aria-hidden="true">
+                <span class="newsletter-success-mark" aria-hidden="true">✓</span>
+                <span>Thanks for signing up.</span>
+              </div>
+              <input type="hidden" name="_subject" value="New Wet Paint mailing list signup" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+            </form>
+            <div class="hero-note">
+              Founders. Companies. Technology.<br />
+              Missions in motion. Stories still being shaped.
+            </div>
           </div>
         </div>
       </div>
@@ -1658,23 +1799,13 @@
               <span class="paint-line">
                 <span class="paint-text">Why Wet Paint</span>
                 <span class="paint-brush" aria-hidden="true">
-                  <svg viewBox="0 0 72 126" role="presentation">
-                    <path class="paint-brush__handle" d="M28 4c0-2 2-4 4-4h9c3 0 5 2 5 5l-3 59H29L28 4Z" />
-                    <path class="paint-brush__shine" d="M36 7l-1 45" />
-                    <path class="paint-brush__ferrule" d="M20 55h32l3 29H17l3-29Z" />
-                    <path class="paint-brush__bristles" d="M17 81h38l-2 30-7-4-5 13-7-10-8 7-3-12-9 5 3-29Z" />
-                  </svg>
+                  <img src="assets/wet-paint-brush-logo.svg" alt="" />
                 </span>
               </span>
               <span class="paint-line paint-line--accent">
                 <span class="paint-text">exists.</span>
                 <span class="paint-brush" aria-hidden="true">
-                  <svg viewBox="0 0 72 126" role="presentation">
-                    <path class="paint-brush__handle" d="M28 4c0-2 2-4 4-4h9c3 0 5 2 5 5l-3 59H29L28 4Z" />
-                    <path class="paint-brush__shine" d="M36 7l-1 45" />
-                    <path class="paint-brush__ferrule" d="M20 55h32l3 29H17l3-29Z" />
-                    <path class="paint-brush__bristles" d="M17 81h38l-2 30-7-4-5 13-7-10-8 7-3-12-9 5 3-29Z" />
-                  </svg>
+                  <img src="assets/wet-paint-brush-logo.svg" alt="" />
                 </span>
                 <span class="paint-drops" aria-hidden="true">
                   <i class="paint-drop"></i>
@@ -1819,6 +1950,51 @@
     </div>
   </footer>
   <script>
+    (() => {
+      const form = document.querySelector('.newsletter-form');
+      if (!form) return;
+
+      const button = form.querySelector('.newsletter-button');
+      const error = form.querySelector('.newsletter-error');
+      const success = form.querySelector('.newsletter-success');
+      const defaultButtonText = button.textContent;
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        error.textContent = '';
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        button.disabled = true;
+        button.textContent = 'Joining…';
+
+        try {
+          const formData = Object.fromEntries(new FormData(form).entries());
+          const response = await fetch(form.action, {
+            method:'POST',
+            headers:{
+              'Content-Type':'application/json',
+              Accept:'application/json'
+            },
+            body:JSON.stringify(formData)
+          });
+
+          if (!response.ok) throw new Error('Signup failed');
+
+          form.reset();
+          form.classList.add('is-success');
+          success.setAttribute('aria-hidden','false');
+        } catch (requestError) {
+          error.textContent = 'Something went wrong. Please try again.';
+          button.disabled = false;
+          button.textContent = defaultButtonText;
+        }
+      });
+    })();
+
     (() => {
       const section = document.querySelector('.why-section');
       if (!section || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
