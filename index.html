@@ -1326,79 +1326,113 @@
     }
 
     .hero-copy{font-size:1.04rem;color:rgba(255,251,229,.94)}
-    .hero-side{min-width:0}
+    .hero-side{min-width:0;container-type:inline-size}
 
     .newsletter-form{
       position:relative;
-      min-height:80px;
       margin:0 0 24px;
+      padding:24px;
+      border:2px solid var(--mocha);
+      color:var(--mocha);
+      background:var(--gold);
+      box-shadow:7px 7px 0 var(--mocha);
     }
 
     .newsletter-fields{
       transition:opacity .22s ease,transform .22s ease;
     }
 
-    .newsletter-label{
+    .newsletter-eyebrow{
       display:block;
-      margin:0 0 8px;
+      margin:0 0 10px;
       font-size:.7rem;
       font-weight:850;
       letter-spacing:.1em;
       text-transform:uppercase;
-      color:var(--ecru);
+    }
+
+    .newsletter-title{
+      margin:0;
+      font-family:var(--display);
+      font-size:clamp(2.6rem,4.5vw,3.8rem);
+      font-weight:900;
+      line-height:.95;
+      letter-spacing:-.025em;
+      text-transform:uppercase;
+    }
+
+    .newsletter-description{
+      max-width:38ch;
+      margin:12px 0 20px;
+      font-size:.92rem;
+      line-height:1.45;
+      font-weight:600;
+    }
+
+    .newsletter-label{
+      display:block;
+      margin:0 0 7px;
+      font-size:.75rem;
+      font-weight:800;
     }
 
     .newsletter-row{
       display:grid;
       grid-template-columns:minmax(0,1fr) auto;
-      min-height:48px;
+      min-height:56px;
+      gap:8px;
     }
 
     .newsletter-input{
       min-width:0;
       width:100%;
       padding:0 14px;
-      border:2px solid var(--gold);
-      border-right:0;
+      border:2px solid var(--mocha);
       border-radius:0;
       outline:0;
-      color:var(--ecru);
-      background:rgba(38,11,7,.72);
-      font:600 .9rem/1 "DM Sans",sans-serif;
+      color:var(--mocha);
+      background:var(--ecru);
+      font:600 1rem/1 "DM Sans",sans-serif;
       transition:background-color .18s ease,box-shadow .18s ease;
     }
 
-    .newsletter-input::placeholder{color:rgba(255,251,229,.65)}
+    .newsletter-input::placeholder{color:rgba(67,25,15,.65)}
     .newsletter-input:focus{
-      background:rgba(38,11,7,.92);
-      box-shadow:inset 0 0 0 2px rgba(255,251,229,.22);
+      background:#fff;
+      box-shadow:inset 0 0 0 2px var(--mocha);
     }
 
     .newsletter-button{
-      min-width:112px;
-      padding:0 16px;
-      border:2px solid var(--gold);
+      min-width:150px;
+      padding:0 18px;
+      border:2px solid var(--mocha);
       border-radius:0;
-      color:var(--mocha);
-      background:var(--gold);
+      color:var(--gold);
+      background:var(--mocha);
       cursor:pointer;
-      font:900 .72rem/1 "DM Sans",sans-serif;
-      letter-spacing:.08em;
+      font:900 .8rem/1 "DM Sans",sans-serif;
+      letter-spacing:.04em;
       text-transform:uppercase;
       transition:transform .18s ease,background-color .18s ease;
     }
 
-    .newsletter-button:hover{transform:translate(-2px,-2px);background:var(--ecru)}
-    .newsletter-button:focus-visible{outline:3px solid var(--ecru);outline-offset:3px}
+    .newsletter-button:hover{transform:translateY(-2px);background:var(--mocha-deep)}
+    .newsletter-button:focus-visible{outline:3px solid var(--mocha);outline-offset:3px}
     .newsletter-button:disabled{cursor:wait;opacity:.72;transform:none}
 
+    @container (max-width:400px){
+      .newsletter-row{grid-template-columns:1fr}
+      .newsletter-input,.newsletter-button{min-height:54px}
+    }
+
     .newsletter-error{
-      min-height:1.1em;
       margin:6px 0 0;
-      color:var(--ecru);
+      color:var(--mocha);
       font-size:.7rem;
       font-weight:700;
     }
+
+    .newsletter-error:empty{display:none}
 
     .newsletter-success{
       position:absolute;
@@ -1657,10 +1691,10 @@
       .hero h1{font-size:clamp(4.15rem,21vw,6.7rem);line-height:.78}
       .hero-tag{max-width:calc(100vw - 34px);padding:9px 11px 10px;box-shadow:5px 5px 0 var(--gold)}
       .hero-copy{font-size:.96rem}
-      .newsletter-form{min-height:130px}
+      .newsletter-form{padding:20px;box-shadow:5px 5px 0 var(--mocha)}
       .newsletter-row{grid-template-columns:1fr;gap:7px}
-      .newsletter-input{min-height:46px;border-right:2px solid var(--gold)}
-      .newsletter-button{min-height:44px}
+      .newsletter-input{min-height:54px}
+      .newsletter-button{min-height:54px}
 
       /* The desktop story is scroll-choreographed. On a phone, let each
          chapter take up its natural height so none of the content is clipped
@@ -1760,12 +1794,15 @@
             Wet Paint documents the how and why behind ambitious companies before the story hardens into hindsight—so people can see the vision, understand the stakes, and care about what comes next.
           </div>
           <div class="hero-side">
-            <form class="newsletter-form" action="https://formsubmit.co/ajax/vinaypanicker997@gmail.com" method="post" novalidate>
+            <form class="newsletter-form" action="https://formsubmit.co/ajax/vinaypanicker997@gmail.com" method="post" aria-labelledby="newsletter-title" novalidate>
               <div class="newsletter-fields">
-                <label class="newsletter-label" for="newsletter-email">Get the next story</label>
+                <p class="newsletter-eyebrow">The Wet Paint newsletter ↗</p>
+                <h2 class="newsletter-title" id="newsletter-title">Get the<br />next story.</h2>
+                <p class="newsletter-description">Get the next story of an ambitious company, straight to your inbox.</p>
+                <label class="newsletter-label" for="newsletter-email">Your email address</label>
                 <div class="newsletter-row">
-                  <input class="newsletter-input" id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="Your email address" aria-describedby="newsletter-error" required />
-                  <button class="newsletter-button" type="submit">Sign up ↗</button>
+                  <input class="newsletter-input" id="newsletter-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="newsletter-error" required />
+                  <button class="newsletter-button" type="submit">Count me in ↗</button>
                 </div>
                 <p class="newsletter-error" id="newsletter-error" aria-live="polite"></p>
               </div>
